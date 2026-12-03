@@ -92,6 +92,7 @@ notes:[{id:1,t:'Welcome to DevDeck',b:'Press Ctrl+K anywhere to search everythin
 let S;try{S=JSON.parse(localStorage.getItem(KEY))||structuredClone(seed)}catch{S=structuredClone(seed)}
 S.hist=S.hist||[];
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}};
+let OKS=true;try{localStorage.setItem('devdeck:t','1');localStorage.removeItem('devdeck:t')}catch{OKS=false}
 let tt,CK,selNote;
 function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),1600)}
 async function copy(x){try{await navigator.clipboard.writeText(x);toast('Copied')}catch{toast('Copy failed, select the text manually')}}
@@ -232,7 +233,8 @@ addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()===
 
 function route(){clearInterval(CK);const v=(location.hash||'#home').slice(1),id=V[v]?v:'home',m=$('#view');
  document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.hash==='#'+id));
- m.onclick=null;V[id](m);scrollTo(0,0)}
+ m.onclick=null;V[id](m);scrollTo(0,0);
+ if(!OKS)m.insertAdjacentHTML('afterbegin','<div class="t" style="margin-bottom:14px;border-color:var(--co)"><b>Saving is blocked in this browser.</b><p class="mut" style="margin:4px 0 0">Everything you add will be lost when you leave. Open this page from GitHub Pages (https) or use Export data to keep a backup.</p></div>')}
 addEventListener('hashchange',route);
 route();
 </script>
